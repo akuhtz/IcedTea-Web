@@ -91,6 +91,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.jar.Attributes;
 import java.util.jar.JarEntry;
@@ -344,7 +345,7 @@ public class JNLPClassLoader extends URLClassLoader {
                 mainClass = entryPoint.getMainClass();
             }
         }
-        resourcePermissions = new ArrayList<>();
+        resourcePermissions = new CopyOnWriteArrayList<>();
 
         // initialize extensions
         initializeExtensions();
